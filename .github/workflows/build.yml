@@ -1,0 +1,55 @@
+# Compila Vault su un Mac di GitHub e pubblica un .ipa NON firmato.
+# La firma la fai tu sul PC (AltStore / 3uTools) con il tuo ID Apple.
+name: Build IPA
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - name: Scarica il codice
+        uses: actions/checkout@v4
+
+      - name: Installa XcodeGen
+        run: brew install xcodegen
+
+      - name: Genera il progetto Xcode
+        run: xcodegen generate
+
+      - name: Compila (senza firma)
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project Vault.xcodeproj \
+            -scheme Vault \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Crea il file .ipa
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/Vault.app Payload/
+          zip -qry Vault-unsigned.ipa Payload
+
+      - name: Pubblica l'.ipa
+        uses: actions/upload-artifact@v4
+        with:
+          name: Vault-unsigned-ipa
+          path: Vault-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 30

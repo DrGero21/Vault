@@ -1,0 +1,14 @@
+# Generati da XcodeGen / Xcode
+*.xcodeproj/
+Support/Info.plist
+build/
+DerivedData/
+Payload/
+*.ipa
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Backup di Vault: non vanno MAI nel repo
+Vault-backup-*.json

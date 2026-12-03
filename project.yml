@@ -1,0 +1,60 @@
+# Progetto Xcode descritto in testo: XcodeGen genera Vault.xcodeproj
+# (così non serve un Mac per crearlo; lo fa GitHub Actions).
+name: Vault
+
+options:
+  bundleIdPrefix: io.github.drgero21
+  deploymentTarget:
+    iOS: "16.0"
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    SWIFT_STRICT_CONCURRENCY: minimal
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+
+targets:
+  Vault:
+    type: application
+    platform: iOS
+    sources:
+      - path: Vault
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.drgero21.vault
+        PRODUCT_NAME: Vault
+        TARGETED_DEVICE_FAMILY: "1,2"   # iPhone e iPad
+    info:
+      path: Support/Info.plist
+      properties:
+        CFBundleDisplayName: Vault
+        CFBundleName: Vault
+        CFBundleIdentifier: $(PRODUCT_BUNDLE_IDENTIFIER)
+        CFBundleExecutable: $(EXECUTABLE_NAME)
+        CFBundlePackageType: APPL
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: it
+        LSRequiresIPhoneOS: true
+        UILaunchScreen: {}
+        NSFaceIDUsageDescription: "Vault usa Face ID per proteggere e sbloccare le tue password."
+        # Rende visibile la cartella "Sul mio iPhone › Vault" (per i backup, copiabili sul PC col cavo).
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+        ITSAppUsesNonExemptEncryption: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+
+schemes:
+  Vault:
+    build:
+      targets:
+        Vault: all
